@@ -1,73 +1,36 @@
+import { guardar, leer } from './almacen.js';
 
-const $cerrar1 = document.querySelector('.cerrar');
+export const MAXIMO = 20;
 
-cerrarSesion = ()=>{
-    document.cookie = 'superuser;expires=Thu, 01 Jan 1970 00:00:00 GMT';
-    document.cookie = 'user;expires=Thu, 01 Jan 1970 00:00:00 GMT';
-    window.location = 'index.html';
-}
+/** Solo se guardan id y cantidad: nombre, foto y precio salen siempre del catálogo vigente. */
+const cantidades = () => leer('carrito', {});
 
-eliminProductos = (i)=>{
-    let memoria = localStorage;
-    let carrito = JSON.parse(memoria.getItem('carrito'));
-    carrito.splice(i,1);
-    memoria.setItem('carrito',JSON.stringify(carrito));
-    const $productos = document.querySelectorAll('.producto');
-    $productos.forEach((data)=>{
-        if(data.dataset.id==i){
-            data.remove();
-        }
-    })
-    Swal.fire({
-        icon: 'error',
-        title: 'eliminado',
-        text: 'el producto se elimino del carrito',
-    });
-}
+const actualizar = (nuevas) => {
+  guardar('carrito', nuevas);
+  document.dispatchEvent(new CustomEvent('carrito'));
+};
 
-inserProductos = ()=>{
-    let memoria = localStorage;
-    let carrito = JSON.parse(memoria.getItem('carrito'));
-    
-    $carrito = document.querySelector('.carrito');
-    carrito.forEach((el,i )=> {
-        let producto = `               
-        <div class="row producto" data-id="${i}">
-            <div class="col-2">
-                <h6>${i}</h6>
-            </div>
-            <div class="col-2">
-                <h6>${el.nombre}</h6>
-            </div>
-            <div class="col-2">
-                <h6 class="text-truncate">$${el.precio}</h6>
-            </div>
-            <div class="col-2">
-                <img width="50" height="50" src="${el.imagen}">
-            </div>
-            <div class="col-2">
-                <button type="button" class="btn btn-danger" onclick="eliminProductos(${i})">Eliminar</button>
-            </div>
-        </div>`
-        $carrito.insertAdjacentHTML('afterbegin', producto);
-    });
+export const cantidadDe = (id) => cantidades()[id] ?? 0;
+export const contar = () => Object.values(cantidades()).reduce((suma, cantidad) => suma + cantidad, 0);
 
-}
-inicio = async(e)=>{
-    let data = await fetch(`https://mercadomexico.herokuapp.com/api/productos/${e}`);
-    let datos = await data.json();
-    let memoria = localStorage;
-    let carrito = [];
-    if(memoria.getItem('carrito')){
-        carrito = JSON.parse(memoria.getItem('carrito'));
-    }
-    carrito.push(datos);
-    memoria.setItem('carrito',JSON.stringify(carrito));
-    Swal.fire({
-        icon: 'success',
-        title: 'agregado',
-        text: 'el producto se agrego al carrito',
-    });
-}
-window.addEventListener('load',inserProductos)
-$cerrar1.addEventListener('click',cerrarSesion)
+export const cambiar = (id, cantidad) => {
+  const { [id]: _, ...resto } = cantidades();
+  const limitada = Math.min(MAXIMO, Math.max(0, cantidad));
+  actualizar(limitada === 0 ? resto : { ...resto, [id]: limitada });
+};
+
+export const agregar = (id) => cambiar(id, cantidadDe(id) + 1);
+export const quitar = (id) => cambiar(id, 0);
+export const vaciar = () => actualizar({});
+
+/** Saca del carrito lo que ya no está en el catálogo. */
+export const depurar = (productos) => {
+  const vigentes = new Set(productos.map(({ id }) => String(id)));
+  const entradas = Object.entries(cantidades());
+  const quedan = entradas.filter(([id]) => vigentes.has(id));
+  if (quedan.length < entradas.length) actualizar(Object.fromEntries(quedan));
+};
+
+export const renglones = (productos) => productos
+  .filter((producto) => cantidadDe(producto.id) > 0)
+  .map((producto) => ({ producto, cantidad: cantidadDe(producto.id) }));

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administrar productos · Mercados México</title>
+  <meta name="description" content="Alta, edición y baja de productos.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#a3211a">
+  <link rel="icon" href="img/marca/icono.png">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script type="module" src="js/paginas/admin.js"></script>
+</head>
+<body>
+  <header class="cabecera"></header>
+
+  <main id="contenido" class="contenedor">
+    <h1>Administrar productos</h1>
+    <div class="admin" id="panel" hidden>
+      <section class="tarjeta-formulario" aria-labelledby="titulo-formulario">
+        <h2 id="titulo-formulario">Agregar producto</h2>
+        <form id="producto" novalidate>
+          <div class="campo">
+            <label for="nombre">Nombre</label>
+            <input id="nombre" name="nombre" type="text" maxlength="60" aria-describedby="error-nombre">
+            <p class="error" id="error-nombre" data-error="nombre"></p>
+          </div>
+          <div class="campo">
+            <label for="descripcion">Descripción</label>
+            <textarea id="descripcion" name="descripcion" rows="3" maxlength="200" aria-describedby="error-descripcion"></textarea>
+            <p class="error" id="error-descripcion" data-error="descripcion"></p>
+          </div>
+          <div class="campos">
+            <div class="campo">
+              <label for="precio">Precio (MXN)</label>
+              <input id="precio" name="precio" type="number" min="1" max="999999" step="0.01" inputmode="decimal" aria-describedby="error-precio">
+              <p class="error" id="error-precio" data-error="precio"></p>
+            </div>
+            <div class="campo">
+              <label for="descuento">Descuento (%)</label>
+              <input id="descuento" name="descuento" type="number" min="0" max="90" step="1" value="0" inputmode="numeric" aria-describedby="error-descuento">
+              <p class="error" id="error-descuento" data-error="descuento"></p>
+            </div>
+          </div>
+          <div class="campo">
+            <label for="categoria">Categoría</label>
+            <select id="categoria" name="categoria"></select>
+          </div>
+          <div class="campo">
+            <label for="imagen">Foto</label>
+            <input id="imagen" name="imagen" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="error-imagen">
+            <p class="nota">JPG, PNG o WebP de hasta 2 MB. Al editar, déjala vacía para conservar la actual.</p>
+            <p class="error" id="error-imagen" data-error="imagen"></p>
+          </div>
+          <div class="acciones">
+            <button class="boton" type="submit">Agregar producto</button>
+            <button class="boton boton--suave" type="button" id="cancelar" hidden>Cancelar</button>
+          </div>
+        </form>
+      </section>
+      <section aria-labelledby="titulo-lista">
+        <div class="catalogo__cabeza">
+          <h2 id="titulo-lista">Catálogo</h2>
+          <p id="cuenta" role="status"></p>
+        </div>
+        <ul class="renglones" id="lista"></ul>
+      </section>
+    </div>
+    <dialog id="confirmar" aria-labelledby="pregunta">
+      <form method="dialog">
+        <p id="pregunta">¿Eliminar <strong></strong>? No se puede deshacer.</p>
+        <div class="acciones">
+          <button class="boton boton--suave" value="cancelar">Cancelar</button>
+          <button class="boton" value="eliminar">Eliminar</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+
+  <footer class="pie"></footer>
+  <div id="avisos" role="status" aria-live="polite"></div>
+</body>
+</html>

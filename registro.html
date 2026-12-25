@@ -1,118 +1,56 @@
-<!DOCTYPE html5>
-<html lang="es">
-
+<!DOCTYPE html>
+<html lang="es-MX">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p"
-        crossorigin="anonymous"></script>
-    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.3/css/all.css"
-        integrity="sha384-SZXxX4whJ79/gErwcOYf+zWLeJdY/qpuqC4cAa9rOGUstPomtqpuNWT9wdPEn2fk" crossorigin="anonymous">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro&display=swap" rel="stylesheet">
-    <link rel="icon" href="./Img/icon/icon.png">
-    <link rel="stylesheet" href="./css/registro.css">
-
-    <title>Registro</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crear cuenta · Mercados México</title>
+  <meta name="description" content="Crea tu cuenta de Mercados México.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#a3211a">
+  <link rel="icon" href="img/marca/icono.png">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script type="module" src="js/paginas/registro.js"></script>
 </head>
-
 <body>
+  <header class="cabecera"></header>
 
-    <!-- Navigation bar -->
-    <header class="header">
-
-        <nav class="navbar navbar-expand-sm navbar-dark bg-dark sticky-top">
-            <div class="container-fluid">
-                <a href="./inicio.html" class="navbar-brand">&nbsp;&nbsp;&nbsp;Mercados México &reg;</a>
-
-                <!-- Collapsed button responsive -->
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#navbarSupportedContent">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-
-                <div class="collapse navbar-collapse" id="navbarSupportedContent">
-
-                </div>
-            </div>
-        </nav>
-    </header>
-
-    <!-- login -->
-    <div class="container mt-4 mb-4 shadow login-box-primary">
-        <div class="row align-items-stretch">
-            <!-- <div class="col login-img d-none d-lg-block col-md-5 col-lg-5 col-xl-6 login rounded
-            ">
-            </div> -->
-            <div class="col">
-                <div class="text-center login-title">
-                    <i class="fas fa-user-plus"></i>
-                    <h2 class="fw-bold py-5 text-center">Registro</h2>
-                </div>
-                <!-- login -->
-                <form id="formulario" action="#">
-                    <div class="mb-4">
-                        <input maxlength="38" id="nombre" type="text" class="form-control" placeholder="Nombre(s)" name="name" required>
-                    </div>
-                    <div class="mb-4">
-                        <input maxlength="38" id="apellido" type="text" class="form-control" placeholder="Apellido(s)" name="last-name" required>
-                    </div>
-                    <div class="mb-4">
-                        <input maxlength="28" id="correo" type="email" class="form-control" placeholder="Correo" name="email" required>
-                    </div>
-                    <div class="mb-4">
-                        <input maxlength="14" id="password" type="password" class="form-control" placeholder="Contraseña" name="password" required>
-                    </div>
-                    <div class="mb-4">
-                        <input maxlength="14" id="password-repeat" type="password" class="form-control" placeholder="Repetir contraseña" name="password-repeat" required>
-                    </div>
-
-                    <div class="mb-4 form-check">
-                        <input type="checkbox" name="connected" class="form-check-input" required>
-                        <label for="connected" class="form-check-label">Al registrarme acepto los términos y condiciones</label>
-                    </div>
-                    <div class="d-grid">
-                        <button type="submit" class="btn btn-login" >Registrate</button>
-                    </div>
-                    <div class="my-3 mx-10 text-center">
-                        <p>o</p>
-                        <a class="register" href="./index.html">Inicia sesión</a><br>
-                    </div>
-                </form>
-            </div>
+  <main id="contenido" class="acceso">
+    <img class="acceso__foto" src="img/portada/kukulcan.webp" alt="" width="1600" height="966">
+    <div class="acceso__panel">
+      <h1>Crear cuenta</h1>
+      <form id="registro" novalidate>
+        <div class="campo">
+          <label for="nombre">Nombre completo</label>
+          <input id="nombre" name="nombre" type="text" maxlength="80" autocomplete="name" aria-describedby="error-nombre">
+          <p class="error" id="error-nombre" data-error="nombre"></p>
         </div>
+        <div class="campo">
+          <label for="correo">Correo</label>
+          <input id="correo" name="correo" type="email" maxlength="120" autocomplete="email" aria-describedby="error-correo">
+          <p class="error" id="error-correo" data-error="correo"></p>
+        </div>
+        <div class="campo">
+          <label for="password">Contraseña</label>
+          <input id="password" name="password" type="password" maxlength="72" autocomplete="new-password" aria-describedby="error-password">
+          <p class="nota">Al menos 8 caracteres, con letras y números.</p>
+          <p class="error" id="error-password" data-error="password"></p>
+        </div>
+        <div class="campo">
+          <label for="repetir">Repite la contraseña</label>
+          <input id="repetir" name="repetir" type="password" maxlength="72" autocomplete="new-password" aria-describedby="error-repetir">
+          <p class="error" id="error-repetir" data-error="repetir"></p>
+        </div>
+        <div class="campo">
+          <label class="casilla"><input name="acepto" type="checkbox" aria-describedby="error-acepto"> <span>Acepto el <a href="privacidad.html" target="_blank">aviso de privacidad</a></span></label>
+          <p class="error" id="error-acepto" data-error="acepto"></p>
+        </div>
+        <button class="boton" type="submit">Crear cuenta</button>
+      </form>
+      <p>¿Ya tienes cuenta? <a id="a-ingresar" href="ingresar.html">Ingresa</a></p>
     </div>
+  </main>
 
-    <!-- footer part -->
-    <footer class="bg-dark">
-        <div>
-            <ul>
-                <li class="footer-items">
-                    <a href="mailto:info@mercadosmexico.mx" class="footer-link">Envíanos un correo &nbsp;<i
-                            class="far fa-envelope"></i></a>
-                </li>
-                <li class="footer-items">
-                    <a class="footer-link" href="./registro.html">Regístrate&nbsp;&nbsp;<i class="fas fa-user-plus"></i></a>
-                </li>
-            </ul>
-        </div>
-        <div>
-            <span class="newsletter-text newsletter-item">Recibe las noticias más recientes de Mercados
-                México&nbsp;</span>
-            <input class="newsletter newsletter-item" type="text" placeholder="Ingresar correo">
-            <button class="btn btn-primary newsletter-button newsletter-item">Suscribirse</button>
-        </div>
-        <div class="copy">
-            <p>Todos los derechos reservados por Mercados México &copy; 2021-2022</p>
-        </div>
-    </footer>
-
-<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script src="./js/validacion-formulario.js"></script>
+  <footer class="pie"></footer>
+  <div id="avisos" role="status" aria-live="polite"></div>
 </body>
 </html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ingresar · Mercados México</title>
+  <meta name="description" content="Entra a tu cuenta de Mercados México.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#a3211a">
+  <link rel="icon" href="img/marca/icono.png">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script type="module" src="js/paginas/ingresar.js"></script>
+</head>
+<body>
+  <header class="cabecera"></header>
+
+  <main id="contenido" class="acceso">
+    <img class="acceso__foto" src="img/portada/kukulcan.webp" alt="" width="1600" height="966">
+    <div class="acceso__panel">
+      <h1>Ingresar</h1>
+      <form id="ingresar" novalidate>
+        <div class="campo">
+          <label for="correo">Correo</label>
+          <input id="correo" name="correo" type="email" autocomplete="email" aria-describedby="error-correo">
+          <p class="error" id="error-correo" data-error="correo"></p>
+        </div>
+        <div class="campo">
+          <label for="password">Contraseña</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" aria-describedby="error-password">
+          <p class="error" id="error-password" data-error="password"></p>
+        </div>
+        <button class="boton" type="submit">Ingresar</button>
+      </form>
+      <p>¿No tienes cuenta? <a id="a-registro" href="registro.html">Regístrate</a></p>
+      <div class="cuentas" id="cuentas" hidden>
+        <p>Es una demostración. Prueba con una de estas cuentas:</p>
+        <button class="boton boton--suave" type="button" data-cuenta="cliente@mercadosmexico.test">Entrar como cliente</button>
+        <button class="boton boton--suave" type="button" data-cuenta="admin@mercadosmexico.test">Entrar como administración</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="pie"></footer>
+  <div id="avisos" role="status" aria-live="polite"></div>
+</body>
+</html>

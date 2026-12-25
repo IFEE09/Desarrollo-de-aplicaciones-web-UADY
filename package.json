@@ -1,0 +1,13 @@
+{
+  "name": "mercados-mexico",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "playwright test",
+    "test:api": "CON_API=1 playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.0"
+  }
+}
