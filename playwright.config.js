@@ -1,3 +1,4 @@
+import { resolve } from 'node:path';
 import { defineConfig, devices } from '@playwright/test';
 
 /** `npm test` prueba la demostración; `npm run test:api` la prueba conectada a Laravel (requiere PHP). */
@@ -10,9 +11,9 @@ const sitio = {
 };
 
 const api = {
-  command: 'touch database/pruebas.sqlite && php artisan migrate:fresh --seed --force && php artisan storage:link --force && php artisan serve --port=8000',
+  command: 'touch database/pruebas.sqlite && php artisan migrate:fresh --seed --force && php artisan storage:link --force && php artisan serve --port=8000 --no-reload',
   cwd: 'api',
-  env: { DB_DATABASE: 'database/pruebas.sqlite', CACHE_STORE: 'array' },
+  env: { DB_DATABASE: resolve('api/database/pruebas.sqlite'), CACHE_STORE: 'array' },
   url: 'http://localhost:8000/up',
 };
 

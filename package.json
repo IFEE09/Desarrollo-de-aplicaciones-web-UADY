@@ -8,6 +8,6 @@
     "test:api": "CON_API=1 playwright test"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.0"
+    "@playwright/test": "1.65.0"
   }
 }
