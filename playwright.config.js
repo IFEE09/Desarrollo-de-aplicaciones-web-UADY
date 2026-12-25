@@ -5,7 +5,7 @@ import { defineConfig, devices } from '@playwright/test';
 const conApi = Boolean(process.env.CON_API);
 
 const sitio = {
-  command: 'python3 -m http.server 8080',
+  command: 'python3 pruebas/servidor.py 8080',
   url: 'http://localhost:8080',
   reuseExistingServer: true,
 };
