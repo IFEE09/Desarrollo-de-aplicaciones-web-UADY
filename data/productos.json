@@ -1,0 +1,14 @@
+[
+  { "id": 1, "nombre": "Hipil bordado", "descripcion": "Hipil de algodón con flores bordadas en punto de cruz.", "imagen": "img/productos/hipil.webp", "precio": 1200, "descuento": 50, "categoria": "ropa" },
+  { "id": 2, "nombre": "Pitahaya", "descripcion": "Pitahaya de pulpa blanca, cosechada en el sur de Yucatán. Precio por kilo.", "imagen": "img/productos/pitahaya.svg", "precio": 90, "descuento": 30, "categoria": "perecederos" },
+  { "id": 3, "nombre": "Hamaca matrimonial", "descripcion": "Tejida a mano con hilo de algodón, de cuatro colores.", "imagen": "img/productos/hamaca.svg", "precio": 950, "descuento": 0, "categoria": "otros" },
+  { "id": 4, "nombre": "Miel de melipona", "descripcion": "Miel de abeja melipona sin aguijón. Frasco de 250 ml.", "imagen": "img/productos/miel.svg", "precio": 320, "descuento": 0, "categoria": "perecederos" },
+  { "id": 5, "nombre": "Guayabera blanca", "descripcion": "Guayabera de lino, manga corta, con cuatro bolsas y alforzas.", "imagen": "img/productos/guayabera.svg", "precio": 890, "descuento": 50, "categoria": "ropa" },
+  { "id": 6, "nombre": "Jícara labrada", "descripcion": "Jícara natural, labrada y pulida a mano.", "imagen": "img/productos/jicara.svg", "precio": 180, "descuento": 0, "categoria": "otros" },
+  { "id": 7, "nombre": "Chile habanero", "descripcion": "Habanero fresco de Yucatán. Bolsa de medio kilo.", "imagen": "img/productos/habanero.svg", "precio": 60, "descuento": 30, "categoria": "perecederos" },
+  { "id": 8, "nombre": "Zapato de gamuza", "descripcion": "Zapato cosido a mano, con suela en contraste.", "imagen": "img/productos/zapato.webp", "precio": 1100, "descuento": 50, "categoria": "ropa" },
+  { "id": 9, "nombre": "Collar con borla", "descripcion": "Collar largo con dos aros y borla, armado a mano.", "imagen": "img/productos/collar.webp", "precio": 240, "descuento": 0, "categoria": "otros" },
+  { "id": 10, "nombre": "Café en grano", "descripcion": "Café de altura, tueste medio. Bolsa de 500 g.", "imagen": "img/productos/cafe.svg", "precio": 185, "descuento": 0, "categoria": "perecederos" },
+  { "id": 11, "nombre": "Sombrero de jipi", "descripcion": "Sombrero de palma de jipijapa, tejido en Bécal, Campeche.", "imagen": "img/productos/sombrero.svg", "precio": 780, "descuento": 50, "categoria": "ropa" },
+  { "id": 12, "nombre": "Duelas de madera", "descripcion": "Paquete de cinco duelas de maderas distintas, listas para barnizar.", "imagen": "img/productos/madera.webp", "precio": 640, "descuento": 0, "categoria": "otros" }
+]
