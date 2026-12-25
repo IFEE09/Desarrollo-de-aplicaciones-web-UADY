@@ -224,7 +224,7 @@ dialog .acciones { justify-content: flex-end; }
 /* Páginas de texto */
 
 .texto { max-width: 760px; display: grid; gap: 16px; }
-.texto__portada { width: 100%; height: 200px; margin-bottom: 12px; border-radius: var(--radio); object-fit: cover; }
+.texto__portada { width: 100%; aspect-ratio: 1366 / 360; margin-bottom: 12px; border-radius: var(--radio); object-fit: cover; }
 .texto h2 { margin-top: 12px; font-size: 1.25rem; }
 .texto ul { padding-left: 20px; list-style: disc; }
 
